@@ -13,7 +13,8 @@ import {
     <!-- Background image -->
     <img
       src="/images/gallery/restaurant-1.webp"
-      alt="La Maison restoran"
+      fetchpriority="high"
+      alt="Tresjolie Jagodina"
       class="absolute inset-0 h-full w-full object-cover"
     />
 

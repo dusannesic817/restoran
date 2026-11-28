@@ -21,7 +21,7 @@ const reviews = [
 </script>
 
 <template>
-  <section class=" py-20 sm:py-24">
+  <section class="py-20 sm:py-24">
     <div class="mx-auto max-w-7xl px-6 lg:px-8">
 
       <!-- Header -->
