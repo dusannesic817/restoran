@@ -8,6 +8,7 @@ import FeaturedDishes from '@/components/FeaturedDishes.vue';
 import Footer from '@/components/Footer.vue';
 import GoogleReview from '@/components/GoogleReview.vue';
 import GoogleSection from '@/components/GoogleSection.vue';
+import BlogCard from '@/components/BlogCard.vue';
 
 
 </script>
