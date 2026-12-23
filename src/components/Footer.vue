@@ -1,8 +1,5 @@
 <script setup>
 import {
-  IconMapPin,
-  IconPhone,
-  IconMail,
   IconBrandInstagram,
   IconBrandFacebook,
   IconBrandTiktok,
@@ -15,72 +12,74 @@ const links = [
   { label: "Galerija", to: "/galerija" },
   { label: "Kontakt", to: "/kontakt" },
 ];
+
+const socials = [
+  { label: "Instagram", href: "#", icon: IconBrandInstagram },
+  { label: "Facebook", href: "#", icon: IconBrandFacebook },
+  { label: "TikTok", href: "#", icon: IconBrandTiktok },
+];
+
+const year = new Date().getFullYear();
 </script>
 
 <template>
-  <footer class="border-t border-gray-100 bg-gray-950">
-    <div class="mx-auto max-w-7xl px-6 py-14 lg:px-8">
+  <footer class="bg-black">
+    <div class="mx-auto max-w-7xl px-6 pb-8 pt-20 lg:px-8">
 
-      <!-- TOP -->
-      <div
-        class="flex flex-col gap-8 border-b border-gray-200 pb-10 lg:flex-row lg:items-center lg:justify-between"
-      >
-        <!-- Logo -->
-        <RouterLink
-          to="/"
-          class="font-serif italic text-3xl font-medium text-gold"
-        >
-          [Naziv restorana]
+      <!-- Naziv -->
+      <div class="flex flex-col items-center text-center">
+        <RouterLink to="/" class="font-display text-4xl italic text-gold sm:text-6xl">
+          Restoran
         </RouterLink>
-        <!-- Social -->
-        <div class="flex items-center gap-3">
-          <a
-            href="#"
-            aria-label="Instagram"
-            class="flex h-10 w-10 items-center justify-center rounded-full border border-gray-200 text-gray-500 transition-all duration-300 hover:border-[#d79e3d] hover:bg-[#d79e3d] hover:text-white"
-          >
-            <IconBrandInstagram class="h-5 w-5" stroke="1.6" />
-          </a>
+        <p class="mt-4 text-sm text-gray-400">
+          Vrhunska kuhinja · [Lokacija restorana]
+        </p>
 
-          <a
-            href="#"
-            aria-label="Facebook"
-            class="flex h-10 w-10 items-center justify-center rounded-full border border-gray-200 text-gray-500 transition-all duration-300 hover:border-[#d79e3d] hover:bg-[#d79e3d] hover:text-white"
-          >
-            <IconBrandFacebook class="h-5 w-5" stroke="1.6" />
-          </a>
-
-          <a
-            href="#"
-            aria-label="TikTok"
-            class="flex h-10 w-10 items-center justify-center rounded-full border border-gray-200 text-gray-500 transition-all duration-300 hover:border-[#d79e3d] hover:bg-[#d79e3d] hover:text-white"
-          >
-            <IconBrandTiktok class="h-5 w-5" stroke="1.6" />
-          </a>
+        <div aria-hidden="true" class="mt-8 flex w-full max-w-md items-center gap-4">
+          <span class="h-px flex-1 bg-gradient-to-r from-transparent to-gold/60"></span>
+          <span class="h-2 w-2 rotate-45 bg-gold"></span>
+          <span class="h-px flex-1 bg-gradient-to-l from-transparent to-gold/60"></span>
         </div>
       </div>
 
+      <!-- Navigacija -->
+      <nav aria-label="Footer" class="mt-8">
+        <ul class="flex flex-wrap justify-center gap-x-10 gap-y-4">
+          <li v-for="link in links" :key="link.to">
+            <RouterLink
+              :to="link.to"
+              class="border-b border-transparent pb-1 text-sm text-gray-300 transition-colors hover:border-gold hover:text-white"
+            >
+              {{ link.label }}
+            </RouterLink>
+          </li>
+        </ul>
+      </nav>
 
+      <!-- Mreze -->
+      <div class="mt-10 flex justify-center gap-4">
+        <a
+          v-for="social in socials"
+          :key="social.label"
+          :href="social.href"
+          :aria-label="social.label"
+          class="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-gray-300 transition-colors duration-300 hover:border-gold hover:bg-gold hover:text-gray-950"
+        >
+          <component :is="social.icon" class="h-5 w-5" stroke="1.6" />
+        </a>
+      </div>
 
-      <!-- BOTTOM -->
-      <div
-        class="flex flex-col gap-3 border-t border-gray-200 pt-6 text-xs text-gray-400 sm:flex-row sm:items-center sm:justify-between"
-      >
+      <!-- Dno -->
+      <div class="mt-14 flex flex-col items-center gap-3 border-t border-white/10 pt-6 text-xs text-gray-400 sm:flex-row sm:justify-between">
+        <p>© {{ year }} [Naziv restorana]. Sva prava zadržana.</p>
         <p>
-          © {{ new Date().getFullYear() }} [Naziv restorana]. Sva prava zadržana.
-        </p>
-
-        <p>
-          Created by
+          Dizajnirao:
           <a
-            href="https://www.instagram.com/dule9/"
+            href="https://www.instagram.com/nextlevelstudio.rs/"
             target="_blank"
             rel="noopener noreferrer"
-            class="text-gold transition-all duration-300 hover:text-white underline">NextLevel</a>
-        </p>
-
-        <p>
-          Vrhunska kuhinja · [Lokacija restorana] 
+            class="text-gold  transition-colors hover:text-white hover:underline"
+          >NextLevel</a>
         </p>
       </div>
 
